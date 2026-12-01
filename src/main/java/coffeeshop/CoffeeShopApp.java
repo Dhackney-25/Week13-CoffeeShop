@@ -183,7 +183,7 @@ public class CoffeeShopApp {
 
         System.out.println(order);
 
-        double tip = readNumber("Tip percent (0, 10, 15, 20): ");
+        int tip = readNumber("Tip percent (0, 10, 15, 20): ");
 
         double total = shop.checkout(order, tip);
 
