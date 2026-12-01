@@ -11,7 +11,6 @@ package coffeeshop;
 // Commit message when it is all green:  step 1: MenuItem
 
 public class MenuItem {
-
     private String name;
     private double price;
 
@@ -21,27 +20,24 @@ public class MenuItem {
         this.price = price;
     }
 
-    public MenuItem() {
-
-    }
-
-    // Returns the name of the menu item.
+    // Returns the item's name.
     public String getName() {
         return name;
     }
 
-    // Returns the price of the menu item.
+    // Returns the item's price.
     public double getPrice() {
         return price;
     }
 
-    // Returns false because a regular menu item is not a drink.
+    // Says whether the item is a drink.
     public boolean isDrink() {
         return false;
     }
 
-    // Returns the menu item name and price.
+    // Displays the item's name and price.
+    @Override
     public String toString() {
-        return getName() + " - $" + String.format("%.2f", getPrice());
+        return name + " - $" + String.format("%.2f", getPrice());
     }
 }
