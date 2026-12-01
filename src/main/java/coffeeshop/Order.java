@@ -17,11 +17,14 @@ import java.util.ArrayList;
 // Commit message:  step 4: Order
 
 public class Order {
+    public static final String COUPON_CODE = "HORNET10";
+    public static final int COUPON_PERCENT = 10;
+
     private static int nextOrderNumber = 1;
 
     private int orderNumber;
     private ArrayList<MenuItem> items;
-    private double discountPercent;
+    private int discountPercent;
 
     // Creates a new order with a unique order number.
     public Order() {
@@ -35,16 +38,6 @@ public class Order {
     // Returns the order number.
     public int getOrderNumber() {
         return orderNumber;
-    }
-
-    // Returns the items in the order.
-    public ArrayList<MenuItem> getItems() {
-        return items;
-    }
-
-    // Returns the discount percentage.
-    public double getDiscountPercent() {
-        return discountPercent;
     }
 
     // Adds an item to the order.
@@ -85,8 +78,8 @@ public class Order {
 
     // Applies the coupon if the code is correct.
     public boolean applyCoupon(String code) {
-        if (code != null && code.trim().equalsIgnoreCase("HORNET10")) {
-            discountPercent = 10;
+        if (code != null && code.trim().equalsIgnoreCase(COUPON_CODE)) {
+            discountPercent = COUPON_PERCENT;
             return true;
         }
 
@@ -94,39 +87,37 @@ public class Order {
     }
 
     // Calculates the discount amount.
-    public double getDiscountAmount() {
+    public double getDiscount() {
         return getSubtotal() * discountPercent / 100;
     }
 
     // Calculates the final total after discount and tip.
-    public double getTotal(double tipPercent) {
+    public double getTotal(int tipPercent) {
         if (tipPercent < 0) {
             tipPercent = 0;
         }
 
-        double discountedSubtotal = getSubtotal() - getDiscountAmount();
+        double discountedSubtotal = getSubtotal() - getDiscount();
         double tip = discountedSubtotal * tipPercent / 100;
 
         return discountedSubtotal + tip;
     }
 
     // Displays the order details and subtotal.
+    @Override
     public String toString() {
         String result = "Order #" + orderNumber + "\n";
 
         for (int i = 0; i < items.size(); i++) {
-            result += (i + 1) + ". " + items.get(i).toString() + "\n";
+            result += "  " + (i + 1) + ". " + items.get(i).toString() + "\n";
         }
 
-        result += "Subtotal: $" + String.format("%.2f", getSubtotal()) + "\n";
+        result += "  Subtotal: $" + String.format("%.2f", getSubtotal()) + "\n";
 
         if (discountPercent > 0) {
-            result += "Discount (" + String.format("%.0f", discountPercent)
-                    + "%): -$" + String.format("%.2f", getDiscountAmount()) + "\n";
+            result += "  Discount: -$" + String.format("%.2f", getDiscount()) + "\n";
         }
 
         return result;
     }
 }
-
-
