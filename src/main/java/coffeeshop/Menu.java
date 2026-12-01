@@ -16,7 +16,7 @@ public class Menu {
     private ArrayList<MenuItem> items;
 
     // Creates the menu and adds all available items.
-    public int Menu() {
+    public Menu() {
         items = new ArrayList<MenuItem>();
 
         items.add(new Drink("Coffee", 2.00, 'S'));
@@ -28,30 +28,31 @@ public class Menu {
         items.add(new Food("Bagel", 2.75, false));
         items.add(new Food("Blueberry Muffin", 2.50, false));
         items.add(new Food("Breakfast Sandwich", 4.50, false));
-        // Returns the number of items on the menu.
-        int size; {
-            return items.size();
-        }
-
-        // Returns an item using its one-based menu number.
-        MenuItem getItem ; int number;{
-            if (number < 1 || number > items.size()) {
-                return null;
-            }
-
-            return items.get(number - 1);
-        }
-
-        // Displays all menu items with their numbers.
-        String toString; {
-            String result = "";
-
-            for (int i = 0; i < items.size(); i++) {
-                result += (i + 1) + ". " + items.get(i).toString() + "\n";
-            }
-
-            return result;
-        }
     }
 
+    // Returns the number of items on the menu.
+    public int size() {
+        return items.size();
+    }
+
+    // Returns an item using its one-based menu number.
+    public MenuItem getItem(int number) {
+        if (number < 1 || number > items.size()) {
+            return null;
+        }
+
+        return items.get(number - 1);
+    }
+
+    // Displays all menu items with their numbers.
+    @Override
+    public String toString() {
+        String result = "";
+
+        for (int i = 0; i < items.size(); i++) {
+            result += (i + 1) + ". " + items.get(i).toString() + "\n";
+        }
+
+        return result;
+    }
 }
