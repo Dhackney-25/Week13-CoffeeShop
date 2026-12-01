@@ -38,7 +38,7 @@ public class CoffeeShop {
     }
 
     // Returns the number of orders that have been completed.
-    public int getCompletedOrderCount() {
+    public int getOrdersCompleted() {
         return completedOrders.size();
     }
 
@@ -75,9 +75,8 @@ public class CoffeeShop {
     // Creates a report showing the shop's completed orders and sales.
     public String salesReport() {
         return "Sales Report: " + name + "\n"
-                + "Completed orders: " + getCompletedOrderCount() + "\n"
+                + "Completed orders: " + getOrdersCompleted() + "\n"
                 + "Items sold: " + getItemsSold() + "\n"
                 + "Total sales: $" + String.format("%.2f", totalSales);
     }
 }
-
