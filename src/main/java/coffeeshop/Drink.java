@@ -24,8 +24,10 @@ public class Drink extends MenuItem {
 
     // Builds a drink; bad sizes fall back to small.
     public Drink(String name, double price, char size) {
-        super();
+        super(name, price);
+
         char upper = Character.toUpperCase(size);
+
         if (upper == 'M' || upper == 'L') {
             this.size = upper;
         } else {
@@ -39,12 +41,14 @@ public class Drink extends MenuItem {
     }
 
     // Base price plus the size upcharge.
+    @Override
     public double getPrice() {
         if (size == 'M') {
             return super.getPrice() + MEDIUM_UPCHARGE;
         } else if (size == 'L') {
             return super.getPrice() + LARGE_UPCHARGE;
         }
+
         return super.getPrice();
     }
 
